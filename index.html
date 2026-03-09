@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Wishes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:url('https://i.ibb.co/xqRQ5hng/20260219-040821.jpg') no-repeat center center/cover;
+    font-family:"Segoe UI Emoji","Noto Color Emoji","Apple Color Emoji",sans-serif;
+}
+
+/* STARS */
+.star-wrapper{
+    position:absolute;
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:spin 4s linear infinite;
+}
+.star{
+    color:#D8B3A1;
+    font-size:40px;
+}
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+/* LOADING TEXT */
+.loading-text{
+    position:absolute;
+    top:38%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:22px;
+    color:black;
+    font-family:'Poppins', sans-serif;
+    font-weight:800;
+    letter-spacing:1px;
+    text-align:center;
+    display:none;
+    white-space: pre-line;
+    width:260px;
+
+    /* Shadow like top title text */
+    text-shadow:
+        2px 2px 0 #fff,
+        4px 4px 0 rgba(0,0,0,0.15);
+}
+
+/* GIF */
+.top-gif{
+    position:absolute;
+    top:20%;
+    left:45%;
+    transform:translate(-50%,-50%);
+    width:170px;
+}
+
+/* LOADING BAR */
+.loader{
+    position:absolute;
+    top:65%;
+    left:50%;
+    transform:translateX(-50%);
+    width:320px;
+    height:24px;
+    background:#ddd;
+    border-radius:50px;
+    overflow:visible;
+    display:none;
+}
+.progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#D8B3A1,#D8B3A1);
+    border-radius:50px;
+}
+
+/* PERCENT TEXT */
+.percent{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:0;
+    line-height:22px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* RUNNING GIF */
+.extra-gif{
+    position:absolute;
+    width:90px;
+    top:-42px;
+    left:-7px;
+    transform:translateX(-65%);
+}
+
+.bottom-text{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:14px;
+    color:#000;
+    opacity:0.7;
+    text-align:center;
+    pointer-events:none;
+    z-index:10000;
+}
+
+.container{
+    position:absolute;
+    top:56%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:none;
+}
+.container .preloader{
+    position:relative;
+    animation:rotate 2.3s cubic-bezier(0.75,0,0.5,1) infinite;
+}
+@keyframes rotate{
+    50%{ transform:rotate(360deg); }
+    100%{ transform:rotate(720deg); }
+}
+
+.preloader span{
+    --c:#f23f3f;
+    position:absolute;
+    display:block;
+    height:30px;
+    width:30px;
+    background:var(--c);
+    border:1px solid var(--c);
+    border-radius:100%;
+}
+
+.preloader span:nth-child(1){
+    transform:translate(-14px,-14px);
+    animation:shape1 2.3s cubic-bezier(0.75,0,0.5,1) infinite;
+}
+@keyframes shape1{
+    60%{ transform:scale(0.4); }
+}
+
+.preloader span:nth-child(2){
+    transform:translate(14px,-14px);
+    animation:shape2 2.3s cubic-bezier(0.75,0,0.5,1) infinite;
+}
+@keyframes shape2{
+    40%{ transform:scale(0.4); }
+}
+
+.preloader span:nth-child(3){
+    position:relative;
+    border-radius:0;
+    transform:scale(0.98) rotate(-45deg);
+    animation:shape3 2.3s cubic-bezier(0.75,0,0.5,1) infinite;
+}
+@keyframes shape3{
+    50%{
+        border-radius:100%;
+        transform:scale(0.5) rotate(-45deg);
+    }
+    100%{
+        transform:scale(0.98) rotate(-45deg);
+    }
+}
+
+.shadow{
+    position:relative;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    display:block;
+    height:8px;
+    width:30px;
+    border-radius:50%;
+    background-color:#d9d9d9;
+    border:1px solid #d9d9d9;
+    animation:shadow 2.3s cubic-bezier(0.75,0,0.5,1) infinite;
+}
+@keyframes shadow{
+    50%{
+        transform:translateX(-50%) scale(0.5);
+        border-color:#f2f2f2;
+    }
+}
+
+.next-btn{
+    position:absolute;
+    top:75%;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#D8B3A1;
+    color:white;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STARS -->
+<div class="star-wrapper" style="top:20%; left:10%;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:80%; left:75%; animation-duration:3s;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:15%; left:75%; animation-duration:5s;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:75%; left:12%; animation-duration:6s;"><div class="star">&#9733;</div></div>
+
+<!-- TOP GIF -->
+<img src="https://i.ibb.co/nqyDX0Bc/STK-20260305-WA0016-ezgif-com-webp-to-png-converter.png" class="top-gif">
+
+<!-- LOADING TEXT -->
+<p class="loading-text" id="loadingText">MAKING SOMETHING<br>SPECIAL SO PLZZZZ<br>WAIT🥹...</p>
+
+<!-- SMALL SHAPE LOADER -->
+<div class="container" id="shapeLoader">
+<div class="preloader"><span></span><span></span><span></span></div>
+<div class="shadow"></div>
+</div>
+
+<!-- LOADING BAR -->
+<div class="loader" id="loader">
+<div class="progress" id="progress"></div>
+<div class="percent" id="percentText">0%</div>
+<img src="https://i.ibb.co/MD8MRX93/ezgif-3903cc534bdc7e85-ezgif-com-gif-maker.gif" class="extra-gif" id="gif">
+</div>
+
+<!-- BUTTON -->
+<button class="next-btn" id="nextBtn" onclick="window.location.href='page.html'">Click Here</button>
+
+<div class="bottom-text">Made with &#x2763;&#xFE0F; for special person.<br>Creator:𝚋ₐ𝚍 𝚋ₒy</div>
+
+<script>
+let loadingText = document.getElementById("loadingText");
+loadingText.style.display = "block";
+let html = loadingText.innerHTML;
+loadingText.innerHTML = "";
+let i = 0;
+
+function typeWriter() {
+    if (i < html.length) {
+        if (html[i] === "<") {
+            let tag = "";
+            while (html[i] !== ">" && i < html.length) {
+                tag += html[i];
+                i++;
+            }
+            tag += ">";
+            i++;
+            loadingText.innerHTML += tag;
+        } else {
+            loadingText.innerHTML += html[i];
+            i++;
+        }
+        setTimeout(typeWriter,80);
+    } else {
+        document.getElementById("loader").style.display="block";
+        document.getElementById("shapeLoader").style.display="block";
+        startLoading();
+    }
+}
+
+setTimeout(typeWriter,1000);
+
+function startLoading(){
+    let progress = document.getElementById("progress");
+    let gif = document.getElementById("gif");
+    let percentText = document.getElementById("percentText");
+    let bottomText = document.querySelector(".bottom-text");
+
+    // Store original position from bottom
+    const originalBottom = bottomText.getBoundingClientRect().bottom;
+
+    let width = 0;
+    let interval = setInterval(function(){
+        if(width >= 100){
+            clearInterval(interval);
+            document.getElementById("nextBtn").style.display="block";
+
+            // Keep bottom text fixed
+            bottomText.style.bottom = (window.innerHeight - originalBottom) + "px";
+
+        } else {
+            width++;
+            progress.style.width = width + "%";
+            gif.style.left = width + "%";
+            percentText.innerHTML = width + "%";
+        }
+    },60);
+}
+</script>
+
+</body>
+</html>

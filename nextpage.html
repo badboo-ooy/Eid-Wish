@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Wishes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:url('https://i.ibb.co/xqRQ5hng/20260219-040821.jpg') no-repeat center/cover;
+  font-family:"Segoe UI Emoji","Noto Color Emoji","Apple Color Emoji",sans-serif;
+}
+
+/* START GIF */
+.start-gif{
+  position:absolute;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:200px;
+}
+
+/* START BUTTON */
+.start-btn{
+  position:absolute;
+  top:53%;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#D8B3A1;
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* START TEXT */
+.start-text{
+  position:absolute;
+  top:59%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:22px;
+  color:black;
+  font-family:'Poppins', sans-serif;
+  font-weight:800;
+  letter-spacing:1px;
+  text-align:center;
+  white-space:pre-line;
+  width:260px;
+  text-shadow:
+    2px 2px 0 #fff,
+    4px 4px 0 rgba(0,0,0,0.15);
+}
+
+/* COUNTDOWN */
+.countdown{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:140px;
+  font-family:'Poppins',sans-serif;
+  font-weight:800;
+  color:black;
+  letter-spacing:1px;
+  text-shadow:
+    2px 2px 0 #fff,
+    4px 4px 0 rgba(0,0,0,0.15);
+  display:none;
+}
+
+@keyframes countdownPop{
+  0%{transform:translate(-50%,-50%) scale(0.3);opacity:0;}
+  50%{transform:translate(-50%,-50%) scale(1.2);opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:1;}
+}
+
+/* SWING */
+@keyframes swing{
+  0%{transform:rotate(0deg);}
+  20%{transform:rotate(6deg);}
+  50%{transform:rotate(0deg);}
+  80%{transform:rotate(-6deg);}
+  100%{transform:rotate(0deg);}
+}
+
+.swing-img{
+  position:absolute;
+  top:1px;
+  left:55%;
+  transform:translateX(-50%);
+  width:60px;
+  animation:swing 3s infinite;
+  transform-origin:top center;
+}
+
+.swing-img2{
+  position:absolute;
+  top:1px;
+  right:10%;
+  width:60px;
+  animation:swing 3s infinite;
+  transform-origin:top center;
+}
+
+/* EXTRA IMAGE */
+.extra-image{
+  position:absolute;
+  top:74px;
+  left:74px;
+  width:200px;
+  display:none;
+}
+
+/* EID BOX */
+.eid-box{
+  position:absolute;
+  top:58%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#F5E0D5;
+  width:250px;
+  min-height:320px;
+  padding:25px 20px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  display:none;
+}
+
+.eid-box > p {
+  position: relative;
+  top: -25px;
+  font-weight:800;
+  font-size:18px;
+  margin-bottom:4px;
+}
+
+/* SLIDES */
+.slides{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  opacity:0;
+  transform:translateX(40px);
+  transition:0.5s;
+}
+
+.slide.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.slide-text {
+  position: relative;
+  top: -30px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* ARROWS */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:#D8B3A1;
+  color:white;
+  font-size:22px;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.arrow.left{ left:-15px; }
+.arrow.right{ right:-15px; }
+
+/* COUNTER */
+.slide-counter{
+  position:absolute;
+  top:10px;
+  left:15px;
+  font-size:14px;
+  opacity:0.7;
+}
+
+/* DOTS */
+.dots{
+  position:absolute;
+  bottom:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:8px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  background:#bbb;
+  border-radius:50%;
+}
+
+.dot.active{
+  background:#555;
+}
+
+/* BOTTOM TEXT */
+.bottom-text{
+  position:fixed;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:14px;
+  opacity:0.7;
+  text-align:center;
+}
+
+/* STAR */
+.star-wrapper{
+  position:absolute;
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:spin 4s linear infinite;
+}
+
+.star{
+  color:#D8B3A1;
+  font-size:40px;
+}
+
+@keyframes spin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="eidMusic" loop src="https://github.com/badboo-ooy/Music/raw/refs/heads/main/EiD%20Mubarak%20Everyone%20%F0%9F%91%80%E2%9D%A4%EF%B8%8F%E2%9C%A8%20_repost%20_eidmubarak%20_2025%20_eidstatus%20_eidulfitr%20_eidvibes%20_eidblessings%20_statusvideo%20_fyppp%20_trending%20_foryouu%20_viral(MP3).mp3"></audio>
+
+<img src="https://i.ibb.co/Qv4kKxbv/STK-20260307-WA0003-ezgif-com-webp-to-gif-converter.gif"
+class="start-gif" id="startGif">
+
+<button class="start-btn" id="startBtn" onclick="startEid()">Click Here</button>
+
+<div class="start-text" id="startText">
+JUST A LITTLE MOMENT<br>🤪
+</div>
+
+<!-- STARS -->
+<div class="star-wrapper" style="top:10%; left:10%;">
+  <div class="star">&#9733;</div>
+</div>
+
+<div class="star-wrapper" style="top:87%; left:10%; animation-duration:3s;">
+  <div class="star">&#9733;</div>
+</div>
+
+<div class="star-wrapper" style="top:24%; left:75%; animation-duration:5s;">
+  <div class="star">&#9733;</div>
+</div>
+
+<div class="star-wrapper" style="top:85%; left:80%; animation-duration:6s;">
+  <div class="star">&#9733;</div>
+</div>
+
+<div class="countdown" id="countdown">3</div>
+
+<img src="https://i.ibb.co/sv7Jc4M9/1000478099-removebg-preview.png" class="swing-img">
+<img src="https://i.ibb.co/0jTTxNSD/1000478224-removebg-preview.png" class="swing-img2">
+
+<img src="https://i.ibb.co/93fsNvRM/931bd71e-23c5-44ce-acda-d2208564d3f8-removalai-preview.png" class="extra-image" id="extraImg">
+
+<div class="eid-box" id="eidBox">
+
+<div class="slide-counter" id="counter">1 / 3</div>
+
+<p>Plzzzz Swipe 🥹</p>
+
+<button class="arrow left" onclick="changeSlide(-1)">❮</button>
+
+<div class="slides">
+
+<div class="slide active">
+<p class="slide-text"></p>
+<img src="https://i.ibb.co/Tx0yHyWb/STK-20260309-WA0000-ezgif-com-webp-to-png-converter.png" width="150">
+</div>
+
+<div class="slide">
+<p class="slide-text"></p>
+<img src="https://i.ibb.co/Xf5JQVqM/STK-20260222-WA0000-ezgif-com-webp-to-gif-converter.gif" width="120">
+</div>
+
+<div class="slide">
+<p class="slide-text"></p>
+<img src="https://i.ibb.co/7NdJ3FJG/STK-20260309-WA0012-ezgif-com-webp-to-gif-converter.gif" width="160">
+</div>
+
+</div>
+
+<button class="arrow right" onclick="changeSlide(1)">❯</button>
+
+<div class="dots">
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+</div>
+
+<div class="bottom-text">
+Made with &#x2763;&#xFE0F; for special person.<br>
+Creator: 𝚋ₐ𝚍 𝚋ₒy
+</div>
+
+<script>
+
+const messages=[
+
+`Hey!😇<br>Assalam-O-Alaikum!<br>Tooooo👀<br>Eid Mubarak🌸🤍`,
+
+`🥹🤍<br>Pov; It's Eid-ul-Fitr<br>
+Bht Bht Mubarak Ho 🌸
+May Allah Bless You With Everything
+That Brings Goodness, Love,
+Happiness And Peace To Your Heart
+Ameeeen 🤲🏻✨`,
+
+`Chalein Shabash 😂 Ab Jaldi<br>
+Jaldi Eidi Bejhein 😁😁 Or<br>
+Mujhy Thank You 😊<br>
+Kahne Ka Moka<br>
+Dein 🤪🤪`
+
+];
+
+let currentSlide=0;
+let typedSlides=[false,false,false,false];
+
+function startEid(){
+
+document.getElementById("startGif").style.display="none";
+document.getElementById("startBtn").style.display="none";
+document.getElementById("startText").style.display="none";
+
+const countdown=document.getElementById("countdown");
+countdown.style.display="block";
+let time=3;
+countdown.innerHTML=time;
+countdown.style.animation="countdownPop 0.6s ease";
+
+const timer=setInterval(function(){
+
+time--;
+if(time>0){
+countdown.innerHTML=time;
+countdown.style.animation="none";
+countdown.offsetHeight;
+countdown.style.animation="countdownPop 0.6s ease";
+}else{
+clearInterval(timer);
+countdown.style.display="none";
+document.getElementById("eidBox").style.display="block";
+document.getElementById("extraImg").style.display="block";
+
+// START MUSIC
+document.getElementById("eidMusic").play();
+
+typeWriter(currentSlide);
+}
+
+},600);
+
+}
+
+function typeWriter(slideIndex){
+if(typedSlides[slideIndex]) return;
+typedSlides[slideIndex]=true;
+const slides=document.querySelectorAll(".slide-text");
+slides[slideIndex].innerHTML="";
+const words=messages[slideIndex].split(" ");
+let i=0;
+
+function typing(){
+if(i<words.length){
+slides[slideIndex].innerHTML+=words[i]+" ";
+i++;
+setTimeout(typing,120);
+}
+}
+
+typing();
+}
+
+function changeSlide(direction){
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+const counter=document.getElementById("counter");
+
+slides[currentSlide].classList.remove("active");
+dots[currentSlide].classList.remove("active");
+
+currentSlide+=direction;
+if(currentSlide<0) currentSlide=slides.length-1;
+if(currentSlide>=slides.length) currentSlide=0;
+
+slides[currentSlide].classList.add("active");
+dots[currentSlide].classList.add("active");
+counter.innerHTML=(currentSlide+1)+" / "+slides.length;
+
+typeWriter(currentSlide);
+}
+
+// PAUSE/RESUME MUSIC ON HOME BUTTON OR APP SWITCH
+document.addEventListener("visibilitychange", function() {
+  const music = document.getElementById("eidMusic");
+  if (document.hidden) {
+    music.pause();
+  } else {
+    music.play();
+  }
+});
+
+</script>
+
+</body>
+</html>

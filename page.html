@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Wishes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:url('https://i.ibb.co/xqRQ5hng/20260219-040821.jpg') no-repeat center center/cover;
+font-family:"Segoe UI Emoji","Noto Color Emoji","Apple Color Emoji",sans-serif;
+}
+
+/* ===== STAR ANIMATION ===== */
+.star-wrapper{
+position:absolute;
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+animation:spin 4s linear infinite;
+}
+
+.star{
+color:#D8B3A1;
+font-size:40px;
+}
+
+@keyframes spin{
+from{ transform:rotate(0deg); }
+to{ transform:rotate(360deg); }
+}
+
+/* ===== TITLE ===== */
+.top-title-text{
+position:absolute;
+top:75px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+font-weight:900;
+font-family:'Lobster', cursive;
+text-align:center;
+pointer-events:none;
+color:#000;
+
+text-shadow:
+2px 2px 0 #fff,
+4px 4px 0 rgba(0,0,0,0.15);
+
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+0%{ transform:translate(-50%,0px); }
+50%{ transform:translate(-50%,-8px); }
+100%{ transform:translate(-50%,0px); }
+}
+
+/* ===== GAME BOX ===== */
+.game-box{
+position:absolute;
+top:53%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#F5E0D5;
+padding:18px;
+border-radius:20px;
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+text-align:center;
+width:300px;
+}
+
+.game-box h2{
+margin:0 0 5px;
+font-size:20px;
+color:#5e5473;
+}
+
+.game-box div{
+font-size:22px;
+}
+
+/* ===== GRID ===== */
+.grid{
+display:grid;
+grid-template-columns:repeat(4,55px);
+gap:12px;
+justify-content:center;
+margin-top:15px;
+}
+
+/* ===== CARD ===== */
+.card{
+width:55px;
+height:55px;
+perspective:1000px;
+}
+
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 0.5s;
+}
+
+.card.flipped .inner{
+transform:rotateY(180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:56px;
+backface-visibility:hidden;
+}
+
+.front{
+background:#D8B3A1;
+}
+
+.back{
+background:white;
+transform:rotateY(180deg);
+}
+
+.matched .front{
+background:#8ad6b5;
+}
+
+/* ===== GIF ===== */
+.extra-gif{
+position:absolute;
+top:173px;
+right:120px;
+width:120px;
+}
+
+/* ===== TEXT ===== */
+.solve-text{
+margin-top:15px;
+font-size:16px;
+color:#5e5473;
+}
+
+/* ===== BUTTON STYLE YOU WANTED ===== */
+.next-btn{
+position:absolute;
+top:75%;
+left:50%;
+transform:translateX(-50%);
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#D8B3A1;
+color:white;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+display:none;
+}
+
+/* ===== BOTTOM TEXT ===== */
+.bottom-text{
+position:fixed;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+font-size:14px;
+color:#000;
+opacity:0.7;
+text-align:center;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STARS -->
+<div class="star-wrapper" style="top:20%; left:10%;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:80%; left:75%; animation-duration:3s;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:15%; left:75%; animation-duration:5s;"><div class="star">&#9733;</div></div>
+<div class="star-wrapper" style="top:75%; left:12%; animation-duration:6s;"><div class="star">&#9733;</div></div>
+
+<!-- TITLE -->
+<div class="top-title-text">
+Solve To Get Something
+</div>
+
+<!-- GAME -->
+<div class="game-box">
+<h2>A Little Game For You 🌸</h2>
+<div>Click & Match The Pairs 😊</div>
+
+<div class="grid" id="gameGrid"></div>
+
+<div class="solve-text">Please Solve 🥹</div>
+</div>
+
+<!-- BUTTON OUTSIDE GAME BOX -->
+<button class="next-btn" id="nextBtn">Click Here</button>
+
+<!-- GIF -->
+<img src="https://i.ibb.co/vxSfsPpR/giphy.gif" class="extra-gif">
+
+<!-- BOTTOM TEXT -->
+<div class="bottom-text">
+Made with &#x2763;&#xFE0F; for special person.<br>Creator:𝚋ₐ𝚍 𝚋ₒy
+</div>
+
+<script>
+
+const emojis=["🎉","🎉","💖","💖","🌟","🌟","🎁","🎁"];
+let shuffled=emojis.sort(()=>0.5-Math.random());
+
+const grid=document.getElementById("gameGrid");
+
+let firstCard=null;
+let secondCard=null;
+let lock=false;
+let matchedCount=0;
+
+shuffled.forEach((emoji)=>{
+
+const card=document.createElement("div");
+card.classList.add("card");
+card.dataset.value=emoji;
+
+card.innerHTML=`
+<div class="inner">
+<div class="front"></div>
+<div class="back">${emoji}</div>
+</div>
+`;
+
+card.onclick=function(){
+
+if(lock || card.classList.contains("matched") || card===firstCard) return;
+
+card.classList.add("flipped");
+
+if(!firstCard){
+
+firstCard=card;
+
+}else{
+
+secondCard=card;
+lock=true;
+
+if(firstCard.dataset.value===secondCard.dataset.value){
+
+firstCard.classList.add("matched");
+secondCard.classList.add("matched");
+
+matchedCount++;
+
+resetTurn();
+
+if(matchedCount===4){
+
+document.getElementById("nextBtn").style.display="block";
+
+}
+
+}else{
+
+setTimeout(()=>{
+
+firstCard.classList.remove("flipped");
+secondCard.classList.remove("flipped");
+
+resetTurn();
+
+},700);
+
+}
+
+}
+
+};
+
+grid.appendChild(card);
+
+});
+
+function resetTurn(){
+
+firstCard=null;
+secondCard=null;
+lock=false;
+
+}
+
+document.getElementById("nextBtn").onclick=function(){
+
+window.location.href="nextpage.html";
+
+};
+
+</script>
+
+</body>
+</html>
